@@ -18,8 +18,9 @@ class EventsViewModel {
     @ObservationIgnored
     private let eventsService: EventsService
 
-    init(eventsService: EventsService = EventsService()) {
-        self.eventsService = eventsService
+    /// Pass a service only to point the view model at another feed, as the tests do.
+    init(eventsService: EventsService? = nil) {
+        self.eventsService = eventsService ?? EventsService()
     }
 
     /// Events whose city contains the search text, ignoring case and accents.
