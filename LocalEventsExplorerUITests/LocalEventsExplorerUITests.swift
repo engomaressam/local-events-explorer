@@ -39,12 +39,18 @@ final class LocalEventsExplorerUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Remove \(coldplay) from saved events"].waitForExistence(timeout: 5))
         let saveHamilton = app.buttons["Save \(hamilton)"]
         XCTAssertTrue(saveHamilton.waitForExistence(timeout: 5))
-        if !saveHamilton.isHittable {
-            app.swipeUp()
-        }
+        scrollGently(app)
         saveHamilton.tap()
         XCTAssertTrue(app.buttons["Remove \(hamilton) from saved events"].waitForExistence(timeout: 5))
+        settle()
         snap("04-events-saved")
+
+        // Clear the city so the map shows every city's events.
+        app.swipeDown()
+        cityField.tap()
+        cityField.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 8))
+        app.buttons["Find Events"].tap()
+        XCTAssertTrue(app.staticTexts["20 upcoming events in Texas"].waitForExistence(timeout: 30))
 
         // Map tab: annotations, styles, my location.
         app.tabBars.buttons["Map"].tap()
@@ -73,15 +79,21 @@ final class LocalEventsExplorerUITests: XCTestCase {
         XCTAssertTrue(chartTitle.waitForExistence(timeout: 10))
         settle(2)
         snap("09-detail")
-        chartTitle.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
-            .withOffset(CGVector(dx: 240, dy: 170))
-            .tap()
+        // Touch and drag along the chart to pick a day; the picked day stays highlighted.
+        scrollGently(app, by: 320)
+        settle(1)
+        let frame = chartTitle.frame
+        let origin = app.coordinate(withNormalizedOffset: .zero)
+        let start = origin.withOffset(CGVector(dx: frame.minX + 120, dy: frame.maxY + 190))
+        let end = origin.withOffset(CGVector(dx: frame.minX + 250, dy: frame.maxY + 190))
+        start.press(forDuration: 0.5, thenDragTo: end)
         settle()
         snap("10-detail-chart-selection")
         app.swipeUp()
         app.buttons["Generate Tips"].tap()
         snap("11-detail-generating", wait: 0.3)
         XCTAssertTrue(app.staticTexts["What to wear"].waitForExistence(timeout: 60))
+        app.swipeUp()
         settle()
         snap("12-detail-tips")
 
@@ -130,6 +142,13 @@ final class LocalEventsExplorerUITests: XCTestCase {
     private func waitForDisappearance(_ element: XCUIElement, timeout: TimeInterval = 5) -> Bool {
         let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: element)
         return XCTWaiter().wait(for: [gone], timeout: timeout) == .completed
+    }
+
+    /// Scrolls the content up by about `points` without flinging it to the end.
+    @MainActor
+    private func scrollGently(_ app: XCUIApplication, by points: CGFloat = 250) {
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75))
+        start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -points)))
     }
 
     private func settle(_ seconds: TimeInterval = 1.5) {

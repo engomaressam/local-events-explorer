@@ -1,7 +1,184 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%lld events in %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld events in %2$@"
+          }
+        }
+      }
+    },
+    "%lld upcoming events in Texas" : {
 
+    },
+    "A card for the drinks minimum many clubs have." : {
+
+    },
+    "A clear bag: many arenas only allow clear bags." : {
+
+    },
+    "A light jacket: theatres are often cold." : {
+
+    },
+    "A refillable water bottle." : {
+
+    },
+    "AI Event Tips" : {
+
+    },
+    "Apple Intelligence is not available here (as on the Simulator), so these are suggested tips." : {
+
+    },
+    "Arrive 30 minutes early for better seats." : {
+
+    },
+    "Arrive 30 minutes early." : {
+
+    },
+    "Arrive 45 to 60 minutes early to get through security and find your seat." : {
+
+    },
+    "Arrive an hour early to catch the warm-ups." : {
+
+    },
+    "Arrive when the gates open to avoid the longest lines." : {
+
+    },
+    "Be in your seat 20 minutes early; latecomers may wait until the interval." : {
+
+    },
+    "Breathable clothes, a hat and sunscreen." : {
+
+    },
+    "Comfortable clothes for the venue and the weather." : {
+
+    },
+    "Comfortable layers and shoes you can stand in for a few hours." : {
+
+    },
+    "Couldn't load events. Check your connection and tap Retry." : {
+
+    },
+    "Date" : {
+
+    },
+    "Day %lld" : {
+
+    },
+    "Earplugs, for the seats near the speakers." : {
+
+    },
+    "Enter city (e.g., Dallas)" : {
+
+    },
+    "Event Details" : {
+
+    },
+    "Events" : {
+
+    },
+    "Find Events" : {
+
+    },
+    "Find events on the Events tab to see them here." : {
+
+    },
+    "Free" : {
+
+    },
+    "Generate Tips" : {
+
+    },
+    "Generated on this device by Apple Intelligence." : {
+
+    },
+    "Generating tips..." : {
+
+    },
+    "Hybrid" : {
+
+    },
+    "Illustrative: the price climbs from the listed minimum to the maximum over the week before the event. Tap a day to see its price." : {
+
+    },
+    "Imagery" : {
+
+    },
+    "Loading events..." : {
+
+    },
+    "Map" : {
+
+    },
+    "Map Style" : {
+
+    },
+    "My Location" : {
+
+    },
+    "No Saved Events" : {
+
+    },
+    "Price" : {
+
+    },
+    "Relaxed smart casual." : {
+
+    },
+    "Remove %@ from saved events" : {
+
+    },
+    "Retry" : {
+
+    },
+    "Save" : {
+
+    },
+    "Save %@" : {
+
+    },
+    "Saved" : {
+
+    },
+    "Search saved events" : {
+
+    },
+    "Smart casual, with a light layer for the air conditioning." : {
+
+    },
+    "Standard" : {
+
+    },
+    "Tap Generate Tips for outfit, packing and arrival suggestions for this event." : {
+
+    },
+    "Tap Save on an event card and it will appear here." : {
+
+    },
+    "The on-device model could not answer, so these are suggested tips." : {
+
+    },
+    "Ticket Price Trend" : {
+
+    },
+    "What to bring" : {
+
+    },
+    "What to wear" : {
+
+    },
+    "When to arrive" : {
+
+    },
+    "Your team's colours and comfortable shoes." : {
+
+    },
+    "Your ticket and a phone charger." : {
+
+    }
   },
   "version" : "1.0"
 }

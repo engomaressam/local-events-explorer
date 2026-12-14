@@ -40,6 +40,12 @@ jobs:
         run: |
           brew install xcodegen
           xcodegen generate
+          if git diff --quiet -- LocalEventsExplorer.xcodeproj; then
+            echo "The regenerated project matches the committed LocalEventsExplorer.xcodeproj."
+          else
+            echo "::warning::The regenerated project differs from the committed one:"
+            git diff --stat -- LocalEventsExplorer.xcodeproj
+          fi
 
       - name: Pick the simulator
         run: python3 .github/scripts/pick_simulator.py | tee -a "$GITHUB_ENV"
