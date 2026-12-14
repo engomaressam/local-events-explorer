@@ -156,13 +156,17 @@ struct SavedEventDetailView: View {
 
                                 Text(item.day)
                                     .font(.caption)
+                                    .foregroundStyle(.secondary)
 
                                 Text(item.price, format: .currency(code: "USD").precision(.fractionLength(0)))
                                     .font(.headline)
                                     .monospacedDigit()
+                                    .foregroundStyle(.primary)
                             }
-                            .padding(6)
-                            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8))
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 8))
+                            .shadow(color: .black.opacity(0.15), radius: 3, y: 1)
                         }
                 }
             }

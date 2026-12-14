@@ -80,7 +80,7 @@ final class LocalEventsExplorerUITests: XCTestCase {
         settle(2)
         snap("09-detail")
         // Touch and drag along the chart to pick a day; the picked day stays highlighted.
-        scrollGently(app, by: 320)
+        scrollGently(app, by: 300, from: 0.45)
         settle(1)
         let frame = chartTitle.frame
         let origin = app.coordinate(withNormalizedOffset: .zero)
@@ -146,8 +146,8 @@ final class LocalEventsExplorerUITests: XCTestCase {
 
     /// Scrolls the content up by about `points` without flinging it to the end.
     @MainActor
-    private func scrollGently(_ app: XCUIApplication, by points: CGFloat = 250) {
-        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75))
+    private func scrollGently(_ app: XCUIApplication, by points: CGFloat = 250, from height: CGFloat = 0.75) {
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: height))
         start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -points)))
     }
 
