@@ -10,7 +10,9 @@
 		0EDE18B8465851C94FFAFA7A /* CategoryStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A06372D5D403A610A0DC46BD /* CategoryStyle.swift */; };
 		18E11859EA2DBF69EBA9B996 /* EventCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0834935824CC96E292C16371 /* EventCard.swift */; };
 		2C9686EC127C5F4CF4907257 /* EventsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37F99E70E58589C09BDCD46C /* EventsResponse.swift */; };
+		321BA24BCCE6EA3C35626405 /* SavedEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FAFF3FA68097F02D58ADB9E /* SavedEvents.swift */; };
 		37B3F345DDE4CEC8210BE169 /* EventsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CA90A3731B2B5CB5F8BE9DD /* EventsViewModel.swift */; };
+		515124DD213762604C85C1B1 /* EventSortOrder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2011BDDB7C92057F4DCDBBA1 /* EventSortOrder.swift */; };
 		52C0E1429CF7A951CECC68F9 /* SavedEventDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B25C60D4AE55B51F04DAB75 /* SavedEventDetailView.swift */; };
 		548A8A41ABA694924D654F29 /* LocalEventsExplorerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AE7117E13EE3A1E955DB9D2 /* LocalEventsExplorerTests.swift */; };
 		5E380D323B4C97542629C11B /* EventsMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FBD23B671D47D7422ED7D73 /* EventsMapView.swift */; };
@@ -49,6 +51,7 @@
 		095EDBA07BABBA5335C18EFA /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		0B25C60D4AE55B51F04DAB75 /* SavedEventDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedEventDetailView.swift; sourceTree = "<group>"; };
 		1E72521AD33D8BD42060E23B /* Event.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Event.swift; sourceTree = "<group>"; };
+		2011BDDB7C92057F4DCDBBA1 /* EventSortOrder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventSortOrder.swift; sourceTree = "<group>"; };
 		37F99E70E58589C09BDCD46C /* EventsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventsResponse.swift; sourceTree = "<group>"; };
 		400BABBAAC0827299535F0E5 /* LocalEventsExplorerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalEventsExplorerApp.swift; sourceTree = "<group>"; };
 		52E5C133C43ECA1131CF1CCA /* EventTip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventTip.swift; sourceTree = "<group>"; };
@@ -59,6 +62,7 @@
 		8DA4A27197F5124C309B163C /* SavedEventsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedEventsView.swift; sourceTree = "<group>"; };
 		93F0E5D13AB7CD4CC891D27B /* SavedEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedEvent.swift; sourceTree = "<group>"; };
 		9AE7117E13EE3A1E955DB9D2 /* LocalEventsExplorerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalEventsExplorerTests.swift; sourceTree = "<group>"; };
+		9FAFF3FA68097F02D58ADB9E /* SavedEvents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedEvents.swift; sourceTree = "<group>"; };
 		A03F208D5D91665C9614BA7A /* LocalEventsExplorer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LocalEventsExplorer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A06372D5D403A610A0DC46BD /* CategoryStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryStyle.swift; sourceTree = "<group>"; };
 		AFD71DB3E5893E1C7E642C42 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -82,6 +86,7 @@
 			children = (
 				1E72521AD33D8BD42060E23B /* Event.swift */,
 				D2D128519CABEEF060F8671C /* EventFormat.swift */,
+				2011BDDB7C92057F4DCDBBA1 /* EventSortOrder.swift */,
 				37F99E70E58589C09BDCD46C /* EventsResponse.swift */,
 				52E5C133C43ECA1131CF1CCA /* EventTip.swift */,
 				93F0E5D13AB7CD4CC891D27B /* SavedEvent.swift */,
@@ -129,6 +134,7 @@
 			isa = PBXGroup;
 			children = (
 				E5590B41DA350072198F3E2E /* EventsService.swift */,
+				9FAFF3FA68097F02D58ADB9E /* SavedEvents.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -314,6 +320,7 @@
 				7A65C83D4FBFC71E0465079F /* Event.swift in Sources */,
 				18E11859EA2DBF69EBA9B996 /* EventCard.swift in Sources */,
 				88F4CC4FD74D32B6B1599209 /* EventFormat.swift in Sources */,
+				515124DD213762604C85C1B1 /* EventSortOrder.swift in Sources */,
 				8062F9C438F21F43D487BD67 /* EventTip.swift in Sources */,
 				5E380D323B4C97542629C11B /* EventsMapView.swift in Sources */,
 				2C9686EC127C5F4CF4907257 /* EventsResponse.swift in Sources */,
@@ -322,6 +329,7 @@
 				AD8CA57A0F688E479836EE25 /* LocalEventsExplorerApp.swift in Sources */,
 				BC60B862CD475FFAAE22E1F9 /* SavedEvent.swift in Sources */,
 				52C0E1429CF7A951CECC68F9 /* SavedEventDetailView.swift in Sources */,
+				321BA24BCCE6EA3C35626405 /* SavedEvents.swift in Sources */,
 				8CBE89B51D5C910145A87504 /* SavedEventsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

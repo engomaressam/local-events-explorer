@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%lld %@ events in Texas" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld %2$@ events in Texas"
+          }
+        }
+      }
+    },
     "%lld events in %@" : {
       "localizations" : {
         "en" : {
@@ -29,6 +39,9 @@
     "AI Event Tips" : {
 
     },
+    "All categories" : {
+
+    },
     "Apple Intelligence is not available here (as on the Simulator), so these are suggested tips." : {
 
     },
@@ -51,6 +64,9 @@
 
     },
     "Breathable clothes, a hat and sunscreen." : {
+
+    },
+    "Category" : {
 
     },
     "Comfortable clothes for the venue and the weather." : {
@@ -110,6 +126,9 @@
     "Loading events..." : {
 
     },
+    "Lowest price first" : {
+
+    },
     "Map" : {
 
     },
@@ -119,7 +138,13 @@
     "My Location" : {
 
     },
+    "No events in this category" : {
+
+    },
     "No Saved Events" : {
+
+    },
+    "Pick All categories in the Sort and Filter menu." : {
 
     },
     "Price" : {
@@ -146,7 +171,19 @@
     "Search saved events" : {
 
     },
+    "Share" : {
+
+    },
     "Smart casual, with a light layer for the air conditioning." : {
+
+    },
+    "Soonest first" : {
+
+    },
+    "Sort" : {
+
+    },
+    "Sort and filter" : {
 
     },
     "Standard" : {
