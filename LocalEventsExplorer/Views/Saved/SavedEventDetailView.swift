@@ -49,6 +49,16 @@ struct SavedEventDetailView: View {
             .padding()
         }
         .navigationTitle("Event Details")
+        .toolbar {
+
+            ToolbarItem(placement: .topBarTrailing) {
+
+                ShareLink(item: shareText) {
+
+                    Label("Share", systemImage: "square.and.arrow.up")
+                }
+            }
+        }
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: selectedDay) { _, newDay in
 
@@ -60,6 +70,12 @@ struct SavedEventDetailView: View {
     }
 
     // MARK: - Event details
+
+    /// The text the Share button sends: name, date, venue and ticket prices.
+    private var shareText: String {
+
+        "\(event.eventName): \(event.formattedDate), \(event.venue), \(event.city). Tickets \(event.priceRange)."
+    }
 
     private var eventDetails: some View {
 

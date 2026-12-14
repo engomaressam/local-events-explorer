@@ -30,6 +30,13 @@ struct ContentView: View {
 
                     eventsDashboard
                         .navigationTitle("Events")
+                        .toolbar {
+
+                            ToolbarItem(placement: .topBarTrailing) {
+
+                                sortAndFilterMenu
+                            }
+                        }
                 }
             }
 
@@ -174,15 +181,70 @@ struct ContentView: View {
         .scrollDismissesKeyboard(.immediately)
     }
 
+    // MARK: - Sort and filter
+
+    private var sortAndFilterMenu: some View {
+
+        Menu {
+
+            Section("Sort") {
+
+                Picker("Sort", selection: $viewModel.sortOrder) {
+
+                    ForEach(EventSortOrder.allCases) { order in
+
+                        Text(order.title).tag(order)
+                    }
+                }
+            }
+
+            Section("Category") {
+
+                Picker("Category", selection: $viewModel.selectedCategory) {
+
+                    Text("All categories").tag(String?.none)
+
+                    ForEach(viewModel.categories, id: \.self) { category in
+
+                        Text(category).tag(String?.some(category))
+                    }
+                }
+            }
+
+        } label: {
+
+            Image(
+                systemName: viewModel.selectedCategory == nil
+                    ? "line.3.horizontal.decrease.circle"
+                    : "line.3.horizontal.decrease.circle.fill"
+            )
+        }
+        .accessibilityLabel("Sort and filter")
+    }
+
     @ViewBuilder
     private var resultsSummary: some View {
 
         let city = viewModel.citySearchText.trimmingCharacters(in: .whitespacesAndNewlines)
         let count = viewModel.filteredEvents.count
 
-        if count == 0 {
+        if count == 0 && city.isEmpty {
+
+            ContentUnavailableView(
+                "No events in this category",
+                systemImage: "line.3.horizontal.decrease.circle",
+                description: Text("Pick All categories in the Sort and Filter menu.")
+            )
+
+        } else if count == 0 {
 
             ContentUnavailableView.search(text: city)
+
+        } else if let category = viewModel.selectedCategory, city.isEmpty {
+
+            Text("\(count) \(category) events in Texas")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
 
         } else if city.isEmpty {
 
@@ -227,29 +289,7 @@ struct ContentView: View {
         for event: Event
     ) {
 
-        if let existing = savedEvents.first(where: { $0.eventID == event.id }) {
-
-            context.delete(existing)
-
-        } else {
-
-            let savedEvent = SavedEvent(
-                eventID: event.id,
-                eventName: event.name,
-                category: event.category,
-                venue: event.venueName,
-                city: event.city,
-                latitude: event.latitude,
-                longitude: event.longitude,
-                eventDate: event.eventDate,
-                priceMin: event.priceMin,
-                priceMax: event.priceMax
-            )
-
-            context.insert(savedEvent)
-        }
-
-        try? context.save()
+        SavedEvents.toggle(event, in: context)
     }
 }
 

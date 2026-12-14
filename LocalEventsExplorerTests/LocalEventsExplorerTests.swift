@@ -1,4 +1,5 @@
 import Foundation
+import SwiftData
 import Testing
 @testable import LocalEventsExplorer
 
@@ -133,3 +134,91 @@ struct EventsViewModelTests {
         #expect(viewModel.events.isEmpty)
     }
 }
+
+@Suite("Sort and filter")
+@MainActor
+struct SortAndFilterTests {
+
+    private func sampleEvents() throws -> [Event] {
+        try JSONDecoder().decode(EventsResponse.self, from: sampleJSON).events
+    }
+
+    private func event(_ id: String, date: String, price: Double) -> Event {
+        Event(id: id, name: id, category: "Concert", city: "Dallas", venueName: "Venue",
+              latitude: 32.78, longitude: -96.8, eventDate: date, priceMin: price, priceMax: price + 10)
+    }
+
+    @Test("The category menu lists each category once, in order")
+    func listsCategories() throws {
+        let viewModel = EventsViewModel()
+        viewModel.events = try sampleEvents()
+        #expect(viewModel.categories == ["Concert", "Sports"])
+    }
+
+    @Test("A category narrows the list and combines with the city search")
+    func filtersByCategory() throws {
+        let viewModel = EventsViewModel()
+        viewModel.events = try sampleEvents()
+
+        viewModel.selectedCategory = "Sports"
+        #expect(viewModel.filteredEvents.map(\.id) == ["evt_013"])
+
+        viewModel.citySearchText = "dallas"
+        #expect(viewModel.filteredEvents.isEmpty)
+
+        viewModel.selectedCategory = nil
+        #expect(viewModel.filteredEvents.map(\.id) == ["evt_001"])
+    }
+
+    @Test("Events sort by date or by lowest price")
+    func sorts() throws {
+        let viewModel = EventsViewModel()
+        viewModel.events = try sampleEvents()
+
+        viewModel.sortOrder = .date
+        #expect(viewModel.filteredEvents.map(\.id) == ["evt_001", "evt_013"])
+
+        viewModel.sortOrder = .price
+        #expect(viewModel.filteredEvents.map(\.id) == ["evt_013", "evt_001"])
+    }
+
+    @Test("Events that tie keep the feed's order")
+    func keepsFeedOrderOnTies() {
+        let events = [
+            event("b", date: "2026-07-01T19:00:00Z", price: 20),
+            event("a", date: "2026-06-01T19:00:00Z", price: 20),
+            event("c", date: "2026-07-01T19:00:00Z", price: 10),
+        ]
+        #expect(EventSortOrder.date.sorted(events).map(\.id) == ["a", "b", "c"])
+        #expect(EventSortOrder.price.sorted(events).map(\.id) == ["c", "b", "a"])
+    }
+}
+
+@Suite("Saving events")
+@MainActor
+struct SavedEventsTests {
+
+    @Test("A toggle saves the event once, with its details, and a second toggle removes it")
+    func togglesSavedEvent() throws {
+        let container = try ModelContainer(
+            for: SavedEvent.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        )
+        let context = container.mainContext
+        let event = try #require(try JSONDecoder().decode(EventsResponse.self, from: sampleJSON).events.first)
+
+        #expect(SavedEvents.isSaved(event, in: context) == false)
+
+        #expect(SavedEvents.toggle(event, in: context))
+        #expect(SavedEvents.isSaved(event, in: context))
+        let saved = try context.fetch(FetchDescriptor<SavedEvent>())
+        #expect(saved.count == 1)
+        #expect(saved.first?.eventName == event.name)
+        #expect(saved.first?.venue == event.venueName)
+        #expect(saved.first?.priceMin == event.priceMin)
+
+        #expect(SavedEvents.toggle(event, in: context) == false)
+        #expect(try context.fetch(FetchDescriptor<SavedEvent>()).isEmpty)
+    }
+}
+

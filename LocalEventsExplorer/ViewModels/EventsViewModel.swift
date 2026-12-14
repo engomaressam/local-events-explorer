@@ -9,6 +9,11 @@ class EventsViewModel {
 
     var citySearchText = ""
 
+    /// The category picked in the Sort and Filter menu; nil shows every category.
+    var selectedCategory: String?
+
+    var sortOrder: EventSortOrder = .date
+
     var events: [Event] = []
 
     var isLoading = false
@@ -23,22 +28,27 @@ class EventsViewModel {
         self.eventsService = eventsService ?? EventsService()
     }
 
-    /// Events whose city contains the search text, ignoring case and accents.
+    /// Every category in the feed, in alphabetical order, for the filter menu.
+    var categories: [String] {
+
+        Array(Set(events.map(\.category))).sorted()
+    }
+
+    /// Events whose city contains the search text (ignoring case and accents) and that are in
+    /// the selected category, in the chosen order.
     var filteredEvents: [Event] {
 
         let trimmedSearch = citySearchText.trimmingCharacters(
             in: .whitespacesAndNewlines
         )
 
-        if trimmedSearch.isEmpty {
+        let matching = events.filter { event in
 
-            return events
+            (trimmedSearch.isEmpty || event.city.localizedCaseInsensitiveContains(trimmedSearch))
+                && (selectedCategory == nil || event.category == selectedCategory)
         }
 
-        return events.filter {
-
-            $0.city.localizedCaseInsensitiveContains(trimmedSearch)
-        }
+        return sortOrder.sorted(matching)
     }
 
     func loadEvents() async {

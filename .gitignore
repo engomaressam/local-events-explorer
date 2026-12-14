@@ -1,6 +1,7 @@
 build/
 DerivedData/
-screenshots/
+# CI output at the repo root only (docs/screenshots is part of the repo)
+/screenshots/
 xcuserdata/
 *.xcuserstate
 .DS_Store
